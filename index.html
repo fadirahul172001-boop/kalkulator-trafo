@@ -3,45 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kalkulator Trafo</title>
+    <title>Kalkulator Trafo Dimensi Fisik</title>
     <style>
-        body { font-family: sans-serif; padding: 20px; max-width: 400px; margin: 0 auto; }
-        label { display: block; margin-top: 15px; }
-        input { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
-        button { margin-top: 20px; width: 100%; padding: 10px; background: #2ea043; color: white; border: none; border-radius: 5px; font-weight: bold; }
-        .result { margin-top: 20px; padding: 15px; background: #f0f6fc; border-radius: 5px; }
+        body { font-family: sans-serif; padding: 20px; max-width: 400px; margin: 0 auto; line-height: 1.5; }
+        label { display: block; margin-top: 12px; font-weight: bold; }
+        input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+        button { margin-top: 20px; width: 100%; padding: 12px; background: #2ea043; color: white; border: none; border-radius: 5px; font-weight: bold; }
+        .result-panel { margin-top: 20px; padding: 15px; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 5px; }
+        .indicator { font-size: 1.1em; margin: 8px 0; }
+        .highlight { font-weight: bold; color: #0969da; }
     </style>
 </head>
 <body>
     <h2>Kalkulator Trafo</h2>
-    <label>Tegangan Primer (Vp - Volt):</label>
-    <input type="number" id="vp" placeholder="Contoh: 220">
     
-    <label>Jumlah Lilitan Primer (Np):</label>
-    <input type="number" id="np" placeholder="Contoh: 1000">
+    <label>Tinggi (cm):</label>
+    <input type="number" id="tinggi" step="any" placeholder="Contoh: 5">
     
-    <label>Jumlah Lilitan Sekunder (Ns):</label>
-    <input type="number" id="ns" placeholder="Contoh: 100">
+    <label>Lebar (cm):</label>
+    <input type="number" id="lebar" step="any" placeholder="Contoh: 4">
+    
+    <label>Panjang (cm):</label>
+    <input type="number" id="panjang" step="any" placeholder="Contoh: 4">
 
-    <button onclick="hitung()">Hitung Tegangan Sekunder</button>
+    <label>Target Voltase (Volt):</label>
+    <input type="number" id="volt" step="any" placeholder="Contoh: 220">
 
-    <div class="result" id="hasil">
-        Tegangan Sekunder (Vs): - Volt
+    <button onclick="hitungTrafo()">Hitung Lilitan</button>
+
+    <div class="result-panel" id="hasil" style="display: none;">
+        <div class="indicator">Lilitan per Volt: <span id="lilitanPerVolt" class="highlight">0</span></div>
+        <div class="indicator">Total Lilitan untuk <span id="targetVolt">0</span>V: <span id="totalLilitan" class="highlight" style="color: #2ea043;">0</span></div>
     </div>
 
     <script>
-        function hitung() {
-            const vp = parseFloat(document.getElementById('vp').value);
-            const np = parseFloat(document.getElementById('np').value);
-            const ns = parseFloat(document.getElementById('ns').value);
-            
-            if (vp && np && ns) {
-                const vs = (vp * ns) / np;
-                document.getElementById('hasil').innerHTML = `Tegangan Sekunder (Vs): <strong>${vs.toFixed(2)} Volt</strong>`;
+        function hitungTrafo() {
+            const tinggi = parseFloat(document.getElementById('tinggi').value);
+            const lebar = parseFloat(document.getElementById('lebar').value);
+            const panjang = parseFloat(document.getElementById('panjang').value);
+            const volt = parseFloat(document.getElementById('volt').value);
+
+            if (tinggi && lebar && panjang && volt) {
+                const luas = tinggi * lebar;
+                const lilitanPerVolt = 45 / luas;
+                const totalLilitan = Math.round(lilitanPerVolt * volt);
+
+                document.getElementById('lilitanPerVolt').innerText = lilitanPerVolt.toFixed(2);
+                document.getElementById('targetVolt').innerText = volt;
+                document.getElementById('totalLilitan').innerText = totalLilitan.toLocaleString();
+
+                document.getElementById('hasil').style.display = 'block';
             } else {
-                alert('Mohon isi semua angka dengan benar.');
+                alert('Mohon isi semua kolom dengan angka yang benar.');
             }
         }
     </script>
 </body>
 </html>
+
