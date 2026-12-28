@@ -42,7 +42,6 @@
     margin: 0 auto;
   }
 
-  /* Bilah Atas */
   header {
     position: sticky;
     top: 0;
@@ -91,7 +90,6 @@
     flex-shrink: 0;
   }
 
-  /* Navigasi Tab */
   .tabs {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -129,7 +127,6 @@
     display: block;
   }
 
-  /* Kartu Umum */
   .card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -148,9 +145,20 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
   }
 
-  /* Toggle Pilihan */
+  .pill-offline {
+    font-size: 10px;
+    color: var(--green);
+    background: var(--green-soft);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    padding: 2px 7px;
+    border-radius: 99px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
   .seg {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -178,7 +186,6 @@
     box-shadow: inset 0 0 0 1px rgba(245, 184, 65, 0.45);
   }
 
-  /* Input Grid */
   .grid-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -207,7 +214,8 @@
     position: relative;
   }
 
-  .input-wrap input {
+  .input-wrap input,
+  .input-wrap select {
     width: 100%;
     background: var(--bg);
     border: 1px solid var(--border);
@@ -219,7 +227,19 @@
     outline: none;
   }
 
-  .input-wrap input:focus {
+  .input-wrap select {
+    padding-right: 8px;
+    font-size: 13px;
+  }
+
+  .input-wrap select option {
+    background: var(--card-2);
+    color: var(--text);
+  }
+
+  .input-wrap input:focus,
+  .input-wrap select:focus,
+  .search-in:focus {
     border-color: var(--gold);
   }
 
@@ -238,6 +258,7 @@
     font-size: 11px;
     color: var(--muted);
     margin-top: 4px;
+    line-height: 1.35;
   }
 
   details.adv {
@@ -270,7 +291,6 @@
     font-weight: 600;
   }
 
-  /* Ringkasan Utama */
   .hero-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -303,7 +323,6 @@
     color: var(--green);
   }
 
-  /* Kartu Hasil Lilitan */
   .coil-card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -312,13 +331,8 @@
     margin-bottom: 10px;
   }
 
-  .coil-card.pri {
-    border-left: 4px solid var(--gold);
-  }
-
-  .coil-card.sec {
-    border-left: 4px solid var(--green);
-  }
+  .coil-card.pri { border-left: 4px solid var(--gold); }
+  .coil-card.sec { border-left: 4px solid var(--green); }
 
   .coil-head {
     display: flex;
@@ -432,11 +446,10 @@
     line-height: 1.35;
   }
 
-  /* Tombol Aksi */
   .actions {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    grid-template-columns: 1fr 0.7fr 1.2fr;
+    gap: 7px;
     margin-top: 4px;
   }
 
@@ -444,9 +457,9 @@
     border: 1px solid var(--border);
     background: var(--card-2);
     color: var(--text);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 800;
-    padding: 11px 10px;
+    padding: 11px 8px;
     border-radius: 10px;
     cursor: pointer;
   }
@@ -469,7 +482,6 @@
     border-radius: 7px;
   }
 
-  /* Tab Skema */
   .svg-wrap {
     width: 100%;
     background: var(--bg);
@@ -528,7 +540,35 @@
     line-height: 1.35;
   }
 
-  /* Tabel Kawat */
+  .tap-out {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg);
+    border: 1px solid rgba(245, 184, 65, 0.4);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    margin-top: 9px;
+    color: var(--muted);
+  }
+
+  .tap-out b {
+    color: var(--gold);
+  }
+
+  .search-in {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    padding: 8px 10px;
+    font-size: 13px;
+    outline: none;
+    margin-bottom: 9px;
+  }
+
   .table-wrap {
     overflow-x: auto;
     border-radius: 10px;
@@ -538,53 +578,46 @@
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 12px;
+    font-size: 11.5px;
   }
 
   thead th {
     background: var(--bg);
     color: var(--muted);
     text-align: left;
-    padding: 9px 8px;
-    font-size: 11px;
+    padding: 8px 6px;
+    font-size: 10.5px;
     border-bottom: 1px solid var(--border);
+    white-space: nowrap;
   }
 
   tbody td {
-    padding: 8px;
+    padding: 7px 6px;
     border-bottom: 1px solid rgba(38, 52, 82, 0.6);
     font-weight: 600;
+    white-space: nowrap;
   }
 
   tbody tr:last-child td {
     border-bottom: none;
   }
 
-  tbody tr.hl-pri {
-    background: rgba(245, 184, 65, 0.16);
-  }
-
-  tbody tr.hl-sec {
-    background: rgba(52, 211, 153, 0.15);
-  }
-
-  tbody tr.hl-both {
-    background: rgba(96, 165, 250, 0.18);
-  }
+  tbody tr.hl-pri { background: rgba(245, 184, 65, 0.16); }
+  tbody tr.hl-sec { background: rgba(52, 211, 153, 0.15); }
+  tbody tr.hl-both { background: rgba(96, 165, 250, 0.18); }
 
   .tag-dot {
     display: inline-block;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 800;
-    padding: 1px 5px;
-    border-radius: 5px;
-    margin-left: 4px;
+    padding: 1px 4px;
+    border-radius: 4px;
+    margin-left: 3px;
   }
 
   .tag-dot.p { background: var(--gold); color: #0b1120; }
   .tag-dot.s { background: var(--green); color: #0b1120; }
 
-  /* Riwayat */
   .hist-item {
     background: var(--bg);
     border: 1px solid var(--border);
@@ -610,6 +643,7 @@
   .hist-date {
     font-size: 10.5px;
     color: var(--muted);
+    white-space: nowrap;
   }
 
   .hist-desc {
@@ -631,7 +665,6 @@
     padding: 20px 10px;
   }
 
-  /* Toast */
   .toast {
     position: fixed;
     left: 50%;
@@ -677,10 +710,10 @@
   </header>
 
   <nav class="tabs">
-    <button class="tab-btn active" data-tab="hitung">Hitung</button>
-    <button class="tab-btn" data-tab="skema">Skema</button>
-    <button class="tab-btn" data-tab="kawat">Kawat</button>
-    <button class="tab-btn" data-tab="riwayat">Riwayat</button>
+    <button class="tab-btn active" type="button" data-tab="hitung">Hitung</button>
+    <button class="tab-btn" type="button" data-tab="skema">Skema</button>
+    <button class="tab-btn" type="button" data-tab="kawat">Kawat</button>
+    <button class="tab-btn" type="button" data-tab="riwayat">Riwayat</button>
   </nav>
 
   <main class="content">
@@ -689,6 +722,7 @@
       <div class="card">
         <div class="card-title">
           <span>Ukuran Inti (Kern)</span>
+          <span class="pill-offline">Offline</span>
         </div>
         <div class="seg">
           <button class="seg-btn active" id="btn-ei" type="button">Inti EI (Kotak)</button>
@@ -763,7 +797,7 @@
         </div>
 
         <details class="adv">
-          <summary>Pengaturan Lanjutan (Hz, Tesla, Efisiensi)</summary>
+          <summary>Pengaturan Lanjutan (Hz, Tesla, Efisiensi, Rugi Beban)</summary>
           <div class="grid-2">
             <div class="field">
               <label for="inp-freq">Frekuensi</label>
@@ -780,7 +814,7 @@
               </div>
             </div>
           </div>
-          <div class="grid-2">
+          <div class="grid-3">
             <div class="field">
               <label for="inp-eff">Efisiensi</label>
               <div class="input-wrap">
@@ -789,13 +823,21 @@
               </div>
             </div>
             <div class="field">
-              <label for="inp-fill">Faktor Tumpukan</label>
+              <label for="inp-fill">Tumpukan</label>
               <div class="input-wrap">
                 <input id="inp-fill" type="text" inputmode="decimal" value="0.90">
                 <span class="unit">×</span>
               </div>
             </div>
+            <div class="field">
+              <label for="inp-rugi">Rugi Beban</label>
+              <div class="input-wrap">
+                <input id="inp-rugi" type="text" inputmode="decimal" value="0">
+                <span class="unit">%</span>
+              </div>
+            </div>
           </div>
+          <div class="hint">Rugi beban bawaan 0% agar cocok dengan simulasi. Isi 5% bila ingin tambahan lilit sekunder saat berbeban.</div>
         </details>
       </div>
 
@@ -816,7 +858,6 @@
         </div>
       </div>
 
-      <!-- KARTU PRIMER -->
       <div class="coil-card pri">
         <div class="coil-head">
           <div>
@@ -842,7 +883,6 @@
         </div>
       </div>
 
-      <!-- KARTU SEKUNDER -->
       <div class="coil-card sec">
         <div class="coil-head">
           <div>
@@ -869,14 +909,14 @@
       </div>
 
       <div class="actions">
-        <button class="btn" id="btn-go-skema" type="button">Lihat Skema</button>
-        <button class="btn primary" id="btn-save" type="button">Simpan Hitungan</button>
+        <button class="btn" id="btn-go-skema" type="button">Skema</button>
+        <button class="btn" id="btn-reset" type="button">Ulang</button>
+        <button class="btn primary" id="btn-save" type="button">Simpan</button>
       </div>
     </section>
 
     <!-- TAB SKEMA -->
     <section id="tab-skema" class="tab-panel">
-      <!-- KARTU 1: PANDUAN UKUR BAHAN -->
       <div class="card">
         <div class="card-title">
           <span>1. Cara Pengukuran Bahan</span>
@@ -888,14 +928,13 @@
         <div class="skema-caption" id="txt-ukur"></div>
       </div>
 
-      <!-- KARTU 2: PLAN SKEMA LETAK KAWAT -->
       <div class="card">
         <div class="card-title">
           <span>2. Plan Skema Letak Kawat</span>
           <span id="skema-va-tag" style="color: var(--green);">46 VA</span>
         </div>
         <div class="svg-wrap">
-          <svg id="svg-skema" viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg"></svg>
+          <svg id="svg-skema" viewBox="0 0 380 250" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
         <div class="skema-grid" id="skema-grid"></div>
       </div>
@@ -905,19 +944,56 @@
     <section id="tab-kawat" class="tab-panel">
       <div class="card">
         <div class="card-title">
+          <span>Hitung Tap Ekstra</span>
+        </div>
+        <div class="grid-3">
+          <div class="field" style="margin-top:0;">
+            <label for="tap-v">Voltase</label>
+            <div class="input-wrap">
+              <input id="tap-v" type="text" inputmode="decimal" value="15">
+              <span class="unit">V</span>
+            </div>
+          </div>
+          <div class="field" style="margin-top:0;">
+            <label for="tap-i">Arus</label>
+            <div class="input-wrap">
+              <input id="tap-i" type="text" inputmode="decimal" value="1.0">
+              <span class="unit">A</span>
+            </div>
+          </div>
+          <div class="field" style="margin-top:0;">
+            <label for="tap-ct">Model</label>
+            <div class="input-wrap">
+              <select id="tap-ct">
+                <option value="0">Non-CT</option>
+                <option value="1">CT</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="tap-out">
+          <span>Hasil: <b id="tap-lilit">-</b></span>
+          <span>Saran: <b id="tap-kawat">-</b></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
           <span>Tabel Kawat Tembaga Email</span>
         </div>
-        <div class="hint" style="margin-top:0; margin-bottom:9px;">
-          Sorotan <strong style="color:var(--gold);">emas (P)</strong> = Kawat Primer, <strong style="color:var(--green);">hijau (S)</strong> = Kawat Sekunder. Kolom arus memakai patokan kerja ringan sampai penuh di bengkel.
+        <div class="hint" style="margin-top:0; margin-bottom:8px;">
+          Sorotan <strong style="color:var(--gold);">emas (P)</strong> = Primer, <strong style="color:var(--green);">hijau (S)</strong> = Sekunder. Patokan kerja ringan (3 A/mm²) sampai penuh (5 A/mm²).
         </div>
+        <input id="cari-kawat" class="search-in" type="text" placeholder="Cari ukuran mm atau arus (contoh: 0.50)">
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Ø (mm)</th>
-                <th>Luas (mm²)</th>
+                <th>Luas</th>
                 <th>Ringan</th>
-                <th>Kerja Penuh</th>
+                <th>Penuh</th>
+                <th>Ω / m</th>
               </tr>
             </thead>
             <tbody id="tbody-kawat"></tbody>
@@ -930,7 +1006,7 @@
     <section id="tab-riwayat" class="tab-panel">
       <div class="card">
         <div class="card-title">
-          <span>Riwayat Hitungan Tersimpan</span>
+          <span>Riwayat (<span id="hist-count">0</span>)</span>
           <button class="btn btn-sm danger" id="btn-clear-all" type="button">Hapus Semua</button>
         </div>
         <div id="list-riwayat"></div>
@@ -944,14 +1020,15 @@
 <script>
 (function () {
   var STD_WIRES = [
-    0.10, 0.12, 0.15, 0.18, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45,
+    0.08, 0.10, 0.12, 0.15, 0.18, 0.20, 0.22, 0.25, 0.30, 0.35, 0.40, 0.45,
     0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95,
     1.00, 1.10, 1.20, 1.30, 1.40, 1.50, 1.60, 1.80, 2.00, 2.20,
     2.50, 3.00, 3.50, 4.00, 5.00
   ];
 
-  var STORE_KEY = "gulung_trafo_pro_riwayat";
-  var OLD_KEY = "trafo_pro_riwayat";
+  var STORE_KEY = "trafo_pro_riwayat_v1";
+  var OLD_KEYS = ["gulung_trafo_pro_riwayat", "trafo_pro_riwayat"];
+  var LAST_KEY = "trafo_pro_akhir_v1";
 
   var state = {
     mode: "ei",
@@ -964,8 +1041,8 @@
   }
 
   function parseNum(raw, fallback) {
-    if (typeof raw !== "string") return fallback;
-    var clean = raw.replace(/\s+/g, "").replace(",", ".");
+    if (raw === null || raw === undefined) return fallback;
+    var clean = String(raw).replace(/\s+/g, "").replace(",", ".");
     if (clean === "") return fallback;
     var n = parseFloat(clean);
     return isFinite(n) ? n : fallback;
@@ -1006,6 +1083,14 @@
     return pickStdWire(rawDia);
   }
 
+  function escHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function showToast(msg) {
     var t = el("toast");
     t.textContent = msg;
@@ -1013,7 +1098,22 @@
     clearTimeout(showToast._timer);
     showToast._timer = setTimeout(function () {
       t.classList.remove("show");
-    }, 1800);
+    }, 1700);
+  }
+
+  function readStorage(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function writeStorage(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (e) {}
   }
 
   function setTab(name) {
@@ -1028,7 +1128,8 @@
     if (name === "skema" && state.lastData) {
       renderSkema(state.lastData);
     }
-    if (name === "kawat" && state.lastData) {
+    if (name === "kawat") {
+      hitungTap();
       renderKawat(state.lastData);
     }
     if (name === "riwayat") {
@@ -1036,29 +1137,32 @@
     }
   }
 
-  function setMode(mode) {
+  function setMode(mode, skipHitung) {
     state.mode = mode;
     el("btn-ei").classList.toggle("active", mode === "ei");
     el("btn-donat").classList.toggle("active", mode === "donat");
     el("panel-ei").classList.toggle("hidden", mode !== "ei");
     el("panel-donat").classList.toggle("hidden", mode !== "donat");
-    if (mode === "donat" && el("inp-tesla").value === "1.0") {
-      el("inp-tesla").value = "1.2";
-    } else if (mode === "ei" && el("inp-tesla").value === "1.2") {
-      el("inp-tesla").value = "1.0";
+    var curTesla = parseNum(el("inp-tesla").value, 1.0);
+    if (!skipHitung) {
+      if (mode === "donat" && Math.abs(curTesla - 1.0) < 0.001) {
+        el("inp-tesla").value = "1.2";
+      } else if (mode === "ei" && Math.abs(curTesla - 1.2) < 0.001) {
+        el("inp-tesla").value = "1.0";
+      }
+      hitung();
     }
-    hitung();
   }
 
-  function setCT(isCT) {
-    state.ct = isCT;
-    el("btn-nonct").classList.toggle("active", !isCT);
-    el("btn-ct").classList.toggle("active", isCT);
-    el("lbl-vs").textContent = isCT ? "Tegangan per Sisi" : "Tegangan Sekunder";
-    el("hint-vs").textContent = isCT
+  function setCT(isCT, skipHitung) {
+    state.ct = !!isCT;
+    el("btn-nonct").classList.toggle("active", !state.ct);
+    el("btn-ct").classList.toggle("active", state.ct);
+    el("lbl-vs").textContent = state.ct ? "Tegangan per Sisi" : "Tegangan Sekunder";
+    el("hint-vs").textContent = state.ct
       ? "Contoh: isi 15 untuk keluaran CT 15 – 0 – 15 V."
       : "Contoh: isi 12 untuk keluaran tunggal 0 – 12 V.";
-    hitung();
+    if (!skipHitung) hitung();
   }
 
   function hitung() {
@@ -1073,6 +1177,7 @@
     var tesla = parseNum(el("inp-tesla").value, 1.0);
     var effPct = parseNum(el("inp-eff").value, 85);
     var fill = parseNum(el("inp-fill").value, 0.90);
+    var rugiPct = Math.max(0, parseNum(el("inp-rugi").value, 0));
 
     var errMsg = "";
     var luas = 0;
@@ -1107,16 +1212,20 @@
     if (errMsg) {
       errBox.textContent = errMsg;
       errBox.style.display = "block";
+      state.lastData = null;
+      hitungTap();
+      renderKawat(null);
       return;
     }
     errBox.style.display = "none";
 
     var eff = Math.min(Math.max(effPct / 100, 0.1), 1);
+    var rugiMul = 1 + rugiPct / 100;
     var luasM2 = luas * 0.0001;
     var npv = 1 / (4.44 * freq * tesla * luasM2);
 
     var nPri = Math.max(1, Math.round(vp * npv));
-    var nSecHalf = Math.max(1, Math.round(vs * npv));
+    var nSecHalf = Math.max(1, Math.round(vs * npv * rugiMul));
     var nSecTotal = state.ct ? nSecHalf * 2 : nSecHalf;
     var vsTotal = state.ct ? vs * 2 : vs;
 
@@ -1150,16 +1259,16 @@
     el("out-pri-sub").textContent = "Masukan " + fmt(vp, vp % 1 === 0 ? 0 : 1) + " V";
     el("out-ipri").textContent = fmt(iPri, 2) + " A";
 
+    var rugiTag = rugiPct > 0 ? " (+" + fmt(rugiPct, rugiPct % 1 === 0 ? 0 : 1) + "%)" : "";
     if (state.ct) {
       el("out-nsec").textContent = nSecHalf + " – 0 – " + nSecHalf;
-      el("out-nsec-sub").textContent = "CT " + fmt(vs, 0) + "-0-" + fmt(vs, 0) + " V (total " + nSecTotal + " lilit)";
+      el("out-nsec-sub").textContent = "CT " + fmt(vs, 0) + "-0-" + fmt(vs, 0) + " V (total " + nSecTotal + " lilit)" + rugiTag;
     } else {
       el("out-nsec").textContent = nSecTotal + " lilit";
-      el("out-nsec-sub").textContent = "Keluaran " + fmt(vs, vs % 1 === 0 ? 0 : 1) + " V (Non-CT)";
+      el("out-nsec-sub").textContent = "Keluaran " + fmt(vs, vs % 1 === 0 ? 0 : 1) + " V (Non-CT)" + rugiTag;
     }
     el("out-isec").textContent = fmt(iSec, 2) + " A";
 
-    /* Status kawat primer */
     var priBadge = "";
     var priNote = "";
     if (aPriMax < iPri) {
@@ -1167,7 +1276,7 @@
       priNote = "Rawan panas untuk arus masuk " + fmt(iPri, 2) + " A.";
     } else if (aPriMin < iPri) {
       priBadge = '<span class="badge warn">Cukup</span>';
-      priNote = "Masuk rentang kerja hangat; pastikan sirkulasi rapi.";
+      priNote = "Masuk rentang kerja hangat; pastikan gulungan rapi.";
     } else if (aPriMin > iPri * 1.6) {
       priBadge = '<span class="badge info">Lebih dari inti</span>';
       priNote = "Kawat sangat dingin tapi makan tempat lebih banyak di koker.";
@@ -1182,7 +1291,6 @@
       "Ø " + fmt(dPri, 2) + " mm: " + fmt(aPriMin, 2) + " – " + fmt(aPriMax, 2) + " A" + priBadge;
     el("note-dpri").textContent = priNote;
 
-    /* Status kawat sekunder */
     var secBadge = "";
     var secNote = "";
     if (aSecMax < iSec) {
@@ -1224,6 +1332,7 @@
       tesla: tesla,
       effPct: effPct,
       fill: fill,
+      rugiPct: rugiPct,
       luas: luas,
       va: va,
       npv: npv,
@@ -1240,6 +1349,26 @@
       aSecMax: aSecMax
     };
 
+    writeStorage(LAST_KEY, {
+      mode: state.mode,
+      ct: state.ct ? "1" : "0",
+      a: lebar,
+      b: tebal,
+      od: od,
+      idCore: id,
+      tinggi: tinggi,
+      vp: vp,
+      vs: vs,
+      f: freq,
+      tesla: tesla,
+      effPct: effPct,
+      fill: fill,
+      rugiPct: rugiPct,
+      dPriVal: rawDPri,
+      dSecVal: rawDSec
+    });
+
+    hitungTap();
     if (el("tab-skema").classList.contains("active")) {
       renderSkema(state.lastData);
     }
@@ -1248,11 +1377,26 @@
     }
   }
 
+  function hitungTap() {
+    var v = parseNum(el("tap-v").value, 0);
+    var i = parseNum(el("tap-i").value, 0);
+    var ct = el("tap-ct").value === "1";
+    if (!state.lastData || !(v > 0 && i > 0)) {
+      el("tap-lilit").textContent = "-";
+      el("tap-kawat").textContent = "-";
+      return;
+    }
+    var mul = 1 + state.lastData.rugiPct / 100;
+    var lilit = Math.max(1, Math.round(v * state.lastData.npv * mul));
+    var d = suggestWireDia(i);
+    el("tap-lilit").textContent = ct ? (lilit + " – 0 – " + lilit) : (lilit + " lilit");
+    el("tap-kawat").textContent = "Ø " + fmt(d, 2) + " mm";
+  }
+
   function renderSkema(d) {
     el("skema-mode-tag").textContent = d.mode === "ei" ? "Inti EI" : "Trafo Donat";
     el("skema-va-tag").textContent = Math.round(d.va) + " VA";
 
-    /* --- KARTU 1: GAMBAR CARA PENGUKURAN --- */
     var svgUkur = "";
     if (d.mode === "ei") {
       svgUkur =
@@ -1272,25 +1416,16 @@
         '</defs>' +
         '<text x="90" y="16" fill="#94a3b8" font-size="10.5" font-weight="700" text-anchor="middle">Tampak Depan (EI)</text>' +
         '<text x="270" y="16" fill="#94a3b8" font-size="10.5" font-weight="700" text-anchor="middle">Tampak Samping (Tumpukan)</text>' +
-
-        /* Huruf I */
         '<rect x="25" y="28" width="130" height="16" rx="1.5" fill="#334155" stroke="#64748b" stroke-width="1.2"/>' +
         '<text x="163" y="40" fill="#94a3b8" font-size="11" font-weight="800">I</text>' +
-
-        /* Huruf E */
         '<path d="M25,49 H155 V152 H25 V49 Z M47,49 V128 H72 V49 Z M108,49 V128 H133 V49 Z" fill="#334155" stroke="#64748b" stroke-width="1.2" fill-rule="evenodd"/>' +
-        /* Sorotan Lidah Tengah */
         '<rect x="72" y="49" width="36" height="79" fill="rgba(245,184,65,0.28)" stroke="#f5b841" stroke-width="1.4"/>' +
         '<text x="90" y="92" fill="#f5b841" font-size="9.5" font-weight="800" text-anchor="middle">LIDAH</text>' +
         '<text x="163" y="106" fill="#94a3b8" font-size="11" font-weight="800">E</text>' +
-
-        /* Garis ukur lebar lidah */
         '<line x1="72" y1="128" x2="72" y2="174" stroke="#f5b841" stroke-width="1" stroke-dasharray="3,2"/>' +
         '<line x1="108" y1="128" x2="108" y2="174" stroke="#f5b841" stroke-width="1" stroke-dasharray="3,2"/>' +
         '<line x1="75" y1="168" x2="105" y2="168" stroke="#f5b841" stroke-width="1.8" marker-start="url(#arrAs)" marker-end="url(#arrA)"/>' +
         '<text x="90" y="189" fill="#f5b841" font-size="11" font-weight="800" text-anchor="middle">Lidah: ' + fmt(d.lebar, 1) + ' cm</text>' +
-
-        /* Tampak Samping tumpukan besi */
         '<rect x="234" y="28" width="72" height="124" rx="2" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>' +
         '<line x1="242" y1="28" x2="242" y2="152" stroke="#475569" stroke-width="1"/>' +
         '<line x1="250" y1="28" x2="250" y2="152" stroke="#475569" stroke-width="1"/>' +
@@ -1302,14 +1437,11 @@
         '<line x1="298" y1="28" x2="298" y2="152" stroke="#475569" stroke-width="1"/>' +
         '<text x="270" y="92" fill="#cbd5e1" font-size="9" font-weight="700" text-anchor="middle">PELAT</text>' +
         '<text x="270" y="103" fill="#cbd5e1" font-size="9" font-weight="700" text-anchor="middle">BESI</text>' +
-
-        /* Garis ukur tebal tumpukan */
         '<line x1="234" y1="152" x2="234" y2="174" stroke="#34d399" stroke-width="1" stroke-dasharray="3,2"/>' +
         '<line x1="306" y1="152" x2="306" y2="174" stroke="#34d399" stroke-width="1" stroke-dasharray="3,2"/>' +
         '<line x1="238" y1="168" x2="302" y2="168" stroke="#34d399" stroke-width="1.8" marker-start="url(#arrGs)" marker-end="url(#arrG)"/>' +
         '<text x="270" y="189" fill="#34d399" font-size="11" font-weight="800" text-anchor="middle">Tebal: ' + fmt(d.tebal, 1) + ' cm</text>';
-
-      el("txt-ukur").textContent = "Ukur lebar kaki tengah huruf E (Lidah) dan ketebalan total tumpukan pelat besi dari sisi depan ke belakang (Tebal).";
+      el("txt-ukur").textContent = "Ukur lebar kaki tengah huruf E (Lidah) dan ketebalan total tumpukan pelat besi dari depan ke belakang (Tebal).";
     } else {
       svgUkur =
         '<defs>' +
@@ -1328,131 +1460,104 @@
         '</defs>' +
         '<text x="95" y="16" fill="#94a3b8" font-size="10.5" font-weight="700" text-anchor="middle">Tampak Atas (Donat)</text>' +
         '<text x="268" y="16" fill="#94a3b8" font-size="10.5" font-weight="700" text-anchor="middle">Tampak Samping</text>' +
-
-        /* Cincin donat */
         '<circle cx="95" cy="92" r="54" fill="#334155" stroke="#f5b841" stroke-width="1.6"/>' +
         '<circle cx="95" cy="92" r="27" fill="#0b1120" stroke="#34d399" stroke-width="1.6"/>' +
-
-        /* Panah ID */
         '<line x1="71" y1="92" x2="119" y2="92" stroke="#34d399" stroke-width="1.7" marker-start="url(#arrGs)" marker-end="url(#arrG)"/>' +
         '<rect x="74" y="75" width="42" height="13" rx="3" fill="#0b1120"/>' +
         '<text x="95" y="85" fill="#34d399" font-size="9" font-weight="800" text-anchor="middle">ID ' + fmt(d.id, 1) + '</text>' +
-
-        /* Panah OD */
         '<line x1="41" y1="92" x2="41" y2="170" stroke="#f5b841" stroke-width="1" stroke-dasharray="3,2"/>' +
         '<line x1="149" y1="92" x2="149" y2="170" stroke="#f5b841" stroke-width="1" stroke-dasharray="3,2"/>' +
         '<line x1="45" y1="164" x2="145" y2="164" stroke="#f5b841" stroke-width="1.8" marker-start="url(#arrAs)" marker-end="url(#arrA)"/>' +
         '<text x="95" y="186" fill="#f5b841" font-size="10.5" font-weight="800" text-anchor="middle">OD: ' + fmt(d.od, 1) + ' cm • ID: ' + fmt(d.id, 1) + ' cm</text>' +
-
-        /* Samping donat */
         '<ellipse cx="264" cy="126" rx="48" ry="11" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>' +
         '<rect x="216" y="64" width="96" height="62" fill="#334155" stroke="#64748b" stroke-width="1.2"/>' +
         '<ellipse cx="264" cy="64" rx="48" ry="11" fill="#475569" stroke="#94a3b8" stroke-width="1.2"/>' +
         '<ellipse cx="264" cy="64" rx="22" ry="5" fill="#0b1120" stroke="#64748b" stroke-width="1"/>' +
-
-        /* Panah tinggi */
         '<line x1="312" y1="64" x2="334" y2="64" stroke="#34d399" stroke-width="1" stroke-dasharray="3,2"/>' +
         '<line x1="312" y1="126" x2="334" y2="126" stroke="#34d399" stroke-width="1" stroke-dasharray="3,2"/>' +
         '<line x1="328" y1="68" x2="328" y2="122" stroke="#34d399" stroke-width="1.8" marker-start="url(#arrGs)" marker-end="url(#arrG)"/>' +
         '<text x="268" y="186" fill="#34d399" font-size="11" font-weight="800" text-anchor="middle">Tinggi: ' + fmt(d.tinggi, 1) + ' cm</text>';
-
-      el("txt-ukur").textContent = "Ukur garis tengah paling luar (OD), lubang tengah (ID), dan ketebalan/tinggi cincin donat (Tinggi).";
+      el("txt-ukur").textContent = "Ukur garis tengah paling luar (OD), lubang tengah (ID), dan tinggi cincin donat (Tinggi).";
     }
     el("svg-ukur").innerHTML = svgUkur;
 
-    /* --- KARTU 2: PLAN SKEMA SIMBOL TRAFO --- */
     var strokePri = Math.min(Math.max(1.8 + d.dPri * 0.9, 2.2), 5.0);
     var strokeSec = Math.min(Math.max(1.8 + d.dSec * 0.9, 2.2), 5.2);
 
-    /* Lilitan setengah lingkaran terhubung di kiri (Primer) */
-    var priPath = "M 154 64";
+    var priPath = "M 164 64";
     var i;
     for (i = 0; i < 5; i++) {
       var yNext = 64 + (i + 1) * 24;
-      priPath += " A 12 12 0 0 1 154 " + yNext;
+      priPath += " A 12 12 0 0 1 164 " + yNext;
     }
 
-    /* Lilitan setengah lingkaran terhubung di kanan (Sekunder) */
     var secPath = "";
     var ctExtra = "";
     var secTopLbl = "0 V";
-    var secBotLbl = fmt(d.vs, 0) + " V";
+    var secBotLbl = fmt(d.vs, d.vs % 1 === 0 ? 0 : 1) + " V";
     var secTurnsTxt = d.nSecTotal + " lilit";
     var secVoltTxt = fmt(d.vs, d.vs % 1 === 0 ? 0 : 1) + " V";
 
     if (d.ct) {
-      secPath = "M 206 64";
+      secPath = "M 216 64";
       for (i = 0; i < 6; i++) {
         var yc = 64 + (i + 1) * 20;
-        secPath += " A 10 10 0 0 0 206 " + yc;
+        secPath += " A 10 10 0 0 0 216 " + yc;
       }
       ctExtra =
-        '<line x1="206" y1="124" x2="244" y2="124" stroke="#f5b841" stroke-width="2.2"/>' +
-        '<circle cx="246" cy="124" r="3.6" fill="#0b1120" stroke="#f5b841" stroke-width="2"/>' +
-        '<text x="226" y="116" fill="#f5b841" font-size="8.5" font-weight="800" text-anchor="middle">CT 0V</text>';
-      secTopLbl = fmt(d.vs, 0) + " V";
-      secBotLbl = fmt(d.vs, 0) + " V";
+        '<line x1="216" y1="124" x2="252" y2="124" stroke="#f5b841" stroke-width="2.2"/>' +
+        '<circle cx="254" cy="124" r="3.6" fill="#0b1120" stroke="#f5b841" stroke-width="2"/>' +
+        '<text x="235" y="116" fill="#f5b841" font-size="8.5" font-weight="800" text-anchor="middle">CT 0V</text>';
+      secTopLbl = fmt(d.vs, d.vs % 1 === 0 ? 0 : 1) + " V";
+      secBotLbl = fmt(d.vs, d.vs % 1 === 0 ? 0 : 1) + " V";
       secTurnsTxt = d.nSecHalf + "-0-" + d.nSecHalf;
-      secVoltTxt = fmt(d.vs, 0) + "-0-" + fmt(d.vs, 0) + " V";
+      secVoltTxt = fmt(d.vs, d.vs % 1 === 0 ? 0 : 1) + "-0-" + fmt(d.vs, d.vs % 1 === 0 ? 0 : 1) + " V";
     } else {
-      secPath = "M 206 64";
+      secPath = "M 216 64";
       for (i = 0; i < 5; i++) {
         var ys = 64 + (i + 1) * 24;
-        secPath += " A 12 12 0 0 0 206 " + ys;
+        secPath += " A 12 12 0 0 0 216 " + ys;
       }
     }
 
     var coreLabel = (d.mode === "ei" ? "INTI EI" : "DONAT") + " • " + Math.round(d.va) + " VA";
 
     var svgSkema =
-      /* Judul Inti */
-      '<text x="180" y="26" fill="#cbd5e1" font-size="10.5" font-weight="800" text-anchor="middle">' + coreLabel + '</text>' +
-      '<text x="180" y="39" fill="#64748b" font-size="8.5" font-weight="700" text-anchor="middle">' + fmt(d.npv, 2) + ' lilit/V • ' + fmt(d.freq, 0) + ' Hz</text>' +
-
-      /* Dua garis lurus vertikal paralel (Inti Besi) */
-      '<line x1="175" y1="50" x2="175" y2="198" stroke="#94a3b8" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<text x="190" y="26" fill="#cbd5e1" font-size="10.5" font-weight="800" text-anchor="middle">' + coreLabel + '</text>' +
+      '<text x="190" y="39" fill="#64748b" font-size="8.5" font-weight="700" text-anchor="middle">' + fmt(d.npv, 2) + ' lilit/V • ' + fmt(d.freq, 0) + ' Hz</text>' +
       '<line x1="185" y1="50" x2="185" y2="198" stroke="#94a3b8" stroke-width="3.6" stroke-linecap="round"/>' +
-
-      /* Kaki & lilitan Primer (Kiri) */
-      '<line x1="116" y1="64" x2="154" y2="64" stroke="#f5b841" stroke-width="' + fmt(strokePri, 2) + '" stroke-linecap="round"/>' +
-      '<line x1="116" y1="184" x2="154" y2="184" stroke="#f5b841" stroke-width="' + fmt(strokePri, 2) + '" stroke-linecap="round"/>' +
+      '<line x1="195" y1="50" x2="195" y2="198" stroke="#94a3b8" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<line x1="128" y1="64" x2="164" y2="64" stroke="#f5b841" stroke-width="' + fmt(strokePri, 2) + '" stroke-linecap="round"/>' +
+      '<line x1="128" y1="184" x2="164" y2="184" stroke="#f5b841" stroke-width="' + fmt(strokePri, 2) + '" stroke-linecap="round"/>' +
       '<path d="' + priPath + '" fill="none" stroke="#f5b841" stroke-width="' + fmt(strokePri, 2) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<circle cx="114" cy="64" r="3.6" fill="#0b1120" stroke="#f5b841" stroke-width="2"/>' +
-      '<circle cx="114" cy="184" r="3.6" fill="#0b1120" stroke="#f5b841" stroke-width="2"/>' +
-      '<circle cx="150" cy="70" r="2.6" fill="#f5b841"/>' +
-      '<text x="114" y="54" fill="#94a3b8" font-size="8.5" font-weight="700" text-anchor="middle">0 V</text>' +
-      '<text x="114" y="201" fill="#94a3b8" font-size="8.5" font-weight="700" text-anchor="middle">' + fmt(d.vp, 0) + ' V</text>' +
-
-      /* Kaki & lilitan Sekunder (Kanan) */
-      '<line x1="206" y1="64" x2="244" y2="64" stroke="#34d399" stroke-width="' + fmt(strokeSec, 2) + '" stroke-linecap="round"/>' +
-      '<line x1="206" y1="184" x2="244" y2="184" stroke="#34d399" stroke-width="' + fmt(strokeSec, 2) + '" stroke-linecap="round"/>' +
+      '<circle cx="126" cy="64" r="3.6" fill="#0b1120" stroke="#f5b841" stroke-width="2"/>' +
+      '<circle cx="126" cy="184" r="3.6" fill="#0b1120" stroke="#f5b841" stroke-width="2"/>' +
+      '<circle cx="160" cy="70" r="2.6" fill="#f5b841"/>' +
+      '<text x="126" y="54" fill="#94a3b8" font-size="8.5" font-weight="700" text-anchor="middle">0 V</text>' +
+      '<text x="126" y="201" fill="#94a3b8" font-size="8.5" font-weight="700" text-anchor="middle">' + fmt(d.vp, 0) + ' V</text>' +
+      '<line x1="216" y1="64" x2="252" y2="64" stroke="#34d399" stroke-width="' + fmt(strokeSec, 2) + '" stroke-linecap="round"/>' +
+      '<line x1="216" y1="184" x2="252" y2="184" stroke="#34d399" stroke-width="' + fmt(strokeSec, 2) + '" stroke-linecap="round"/>' +
       '<path d="' + secPath + '" fill="none" stroke="#34d399" stroke-width="' + fmt(strokeSec, 2) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<circle cx="246" cy="64" r="3.6" fill="#0b1120" stroke="#34d399" stroke-width="2"/>' +
-      '<circle cx="246" cy="184" r="3.6" fill="#0b1120" stroke="#34d399" stroke-width="2"/>' +
-      '<circle cx="210" cy="70" r="2.6" fill="#34d399"/>' +
+      '<circle cx="254" cy="64" r="3.6" fill="#0b1120" stroke="#34d399" stroke-width="2"/>' +
+      '<circle cx="254" cy="184" r="3.6" fill="#0b1120" stroke="#34d399" stroke-width="2"/>' +
+      '<circle cx="220" cy="70" r="2.6" fill="#34d399"/>' +
       ctExtra +
-      '<text x="246" y="54" fill="#94a3b8" font-size="8.5" font-weight="700" text-anchor="middle">' + secTopLbl + '</text>' +
-      '<text x="246" y="201" fill="#94a3b8" font-size="8.5" font-weight="700" text-anchor="middle">' + secBotLbl + '</text>' +
-
-      /* Info Primer (Kiri) */
+      '<text x="254" y="54" fill="#94a3b8" font-size="8.5" font-weight="700" text-anchor="middle">' + secTopLbl + '</text>' +
+      '<text x="254" y="201" fill="#94a3b8" font-size="8.5" font-weight="700" text-anchor="middle">' + secBotLbl + '</text>' +
       '<text x="8" y="76" fill="#f5b841" font-size="11" font-weight="800">PRIMER</text>' +
       '<text x="8" y="92" fill="#f1f5f9" font-size="10.5" font-weight="700">' + fmt(d.vp, 0) + ' V</text>' +
       '<text x="8" y="111" fill="#f5b841" font-size="12" font-weight="900">' + d.nPri + ' lilit</text>' +
       '<text x="8" y="128" fill="#cbd5e1" font-size="9.5" font-weight="700">Ø ' + fmt(d.dPri, 2) + ' mm</text>' +
       '<text x="8" y="145" fill="#fbbf24" font-size="9.2" font-weight="700">Masuk: ' + fmt(d.iPri, 2) + ' A</text>' +
       '<text x="8" y="160" fill="#94a3b8" font-size="8.2" font-weight="600">Kawat: ' + fmt(d.aPriMin, 2) + '-' + fmt(d.aPriMax, 2) + ' A</text>' +
-
-      /* Info Sekunder (Kanan) */
-      '<text x="352" y="76" fill="#34d399" font-size="11" font-weight="800" text-anchor="end">SEKUNDER</text>' +
-      '<text x="352" y="92" fill="#f1f5f9" font-size="10.5" font-weight="700" text-anchor="end">' + secVoltTxt + '</text>' +
-      '<text x="352" y="111" fill="#34d399" font-size="12" font-weight="900" text-anchor="end">' + secTurnsTxt + '</text>' +
-      '<text x="352" y="128" fill="#cbd5e1" font-size="9.5" font-weight="700" text-anchor="end">Ø ' + fmt(d.dSec, 2) + ' mm</text>' +
-      '<text x="352" y="145" fill="#6ee7b7" font-size="9.2" font-weight="700" text-anchor="end">Keluar: ' + fmt(d.iSec, 2) + ' A</text>' +
-      '<text x="352" y="160" fill="#94a3b8" font-size="8.2" font-weight="600" text-anchor="end">Kawat: ' + fmt(d.aSecMin, 2) + '-' + fmt(d.aSecMax, 2) + ' A</text>' +
-
-      /* Garis urutan gulung bawah */
-      '<rect x="14" y="216" width="332" height="24" rx="6" fill="#131c31" stroke="#263452" stroke-width="1"/>' +
-      '<text x="180" y="232" fill="#cbd5e1" font-size="9.2" font-weight="700" text-anchor="middle">Urutan: 1) Gulung Primer  →  2) Isolasi / Mika  →  3) Gulung Sekunder</text>';
+      '<text x="372" y="76" fill="#34d399" font-size="11" font-weight="800" text-anchor="end">SEKUNDER</text>' +
+      '<text x="372" y="92" fill="#f1f5f9" font-size="10.5" font-weight="700" text-anchor="end">' + secVoltTxt + '</text>' +
+      '<text x="372" y="111" fill="#34d399" font-size="12" font-weight="900" text-anchor="end">' + secTurnsTxt + '</text>' +
+      '<text x="372" y="128" fill="#cbd5e1" font-size="9.5" font-weight="700" text-anchor="end">Ø ' + fmt(d.dSec, 2) + ' mm</text>' +
+      '<text x="372" y="145" fill="#6ee7b7" font-size="9.2" font-weight="700" text-anchor="end">Keluar: ' + fmt(d.iSec, 2) + ' A</text>' +
+      '<text x="372" y="160" fill="#94a3b8" font-size="8.2" font-weight="600" text-anchor="end">Kawat: ' + fmt(d.aSecMin, 2) + '-' + fmt(d.aSecMax, 2) + ' A</text>' +
+      '<rect x="14" y="216" width="352" height="24" rx="6" fill="#131c31" stroke="#263452" stroke-width="1"/>' +
+      '<text x="190" y="232" fill="#cbd5e1" font-size="9.2" font-weight="700" text-anchor="middle">Urutan: 1) Gulung Primer  →  2) Isolasi / Mika  →  3) Gulung Sekunder</text>';
 
     el("svg-skema").innerHTML = svgSkema;
 
@@ -1484,16 +1589,24 @@
   }
 
   function renderKawat(d) {
-    var nearPri = nearestStdWire(d.dPri);
-    var nearSec = nearestStdWire(d.dSec);
+    var q = el("cari-kawat").value.trim().toLowerCase().replace(",", ".");
+    var nearPri = d ? nearestStdWire(d.dPri) : null;
+    var nearSec = d ? nearestStdWire(d.dSec) : null;
     var html = "";
     for (var i = 0; i < STD_WIRES.length; i++) {
       var dia = STD_WIRES[i];
       var area = wireArea(dia);
       var a3 = area * 3;
       var a5 = area * 5;
-      var isP = Math.abs(dia - nearPri) < 0.001;
-      var isS = Math.abs(dia - nearSec) < 0.001;
+      var ohm = 0.017241 / area;
+      var dStr = fmt(dia, 2);
+      var a3Str = fmt(a3, 2);
+      var a5Str = fmt(a5, 2);
+      if (q && dStr.indexOf(q) === -1 && a3Str.indexOf(q) === -1 && a5Str.indexOf(q) === -1) {
+        continue;
+      }
+      var isP = nearPri !== null && Math.abs(dia - nearPri) < 0.001;
+      var isS = nearSec !== null && Math.abs(dia - nearSec) < 0.001;
       var cls = "";
       var tags = "";
       if (isP && isS) {
@@ -1508,33 +1621,34 @@
       }
       html +=
         '<tr class="' + cls + '">' +
-          '<td>' + fmt(dia, 2) + tags + '</td>' +
+          '<td>' + dStr + tags + '</td>' +
           '<td>' + fmt(area, 2) + '</td>' +
-          '<td>' + fmt(a3, 2) + ' A</td>' +
-          '<td>' + fmt(a5, 2) + ' A</td>' +
+          '<td>' + a3Str + ' A</td>' +
+          '<td>' + a5Str + ' A</td>' +
+          '<td>' + fmt(ohm, ohm >= 10 ? 1 : 3) + '</td>' +
         '</tr>';
     }
-    el("tbody-kawat").innerHTML = html;
+    el("tbody-kawat").innerHTML = html || '<tr><td colspan="5" style="text-align:center;color:#94a3b8;padding:14px;">Ukuran tidak ditemukan.</td></tr>';
   }
 
   function loadHistory() {
-    try {
-      var raw = localStorage.getItem(STORE_KEY);
-      if (raw) return JSON.parse(raw) || [];
-      var oldRaw = localStorage.getItem(OLD_KEY);
-      if (oldRaw) return JSON.parse(oldRaw) || [];
-    } catch (e) {}
+    var list = readStorage(STORE_KEY, null);
+    if (Array.isArray(list)) return list;
+    for (var i = 0; i < OLD_KEYS.length; i++) {
+      var oldList = readStorage(OLD_KEYS[i], null);
+      if (Array.isArray(oldList) && oldList.length) {
+        writeStorage(STORE_KEY, oldList);
+        return oldList;
+      }
+    }
     return [];
   }
 
-  function saveHistory(list) {
-    try {
-      localStorage.setItem(STORE_KEY, JSON.stringify(list));
-    } catch (e) {}
-  }
-
   function addCurrentToHistory() {
-    if (!state.lastData) return;
+    if (!state.lastData) {
+      showToast("Lengkapi angka dulu");
+      return;
+    }
     var d = state.lastData;
     var now = new Date();
     var item = {
@@ -1553,6 +1667,7 @@
       tesla: d.tesla,
       effPct: d.effPct,
       fill: d.fill,
+      rugiPct: d.rugiPct,
       dPriVal: el("inp-dpri").value.trim(),
       dSecVal: el("inp-dsec").value.trim(),
       va: Math.round(d.va),
@@ -1563,12 +1678,52 @@
     var list = loadHistory();
     list.unshift(item);
     if (list.length > 30) list = list.slice(0, 30);
-    saveHistory(list);
+    writeStorage(STORE_KEY, list);
     showToast("Tersimpan ke Riwayat!");
+  }
+
+  function normItem(it) {
+    var isLegacy = it.lebar === undefined && it.a !== undefined;
+    var mode = it.mode || "ei";
+    var ct = it.ct === true || it.ct === "1" || it.ct === 1;
+    var lebar = it.lebar !== undefined ? it.lebar : (it.a !== undefined ? it.a : 2.5);
+    var tebal = it.tebal !== undefined ? it.tebal : (it.b !== undefined ? it.b : 3.0);
+    var freq = it.freq !== undefined ? it.freq : (it.f !== undefined ? it.f : 50);
+    var va = it.va !== undefined ? it.va : Math.round(it.daya || 0);
+    var nPri = it.nPri !== undefined ? it.nPri : (it.np || 0);
+    var nSecHalf = it.nSecHalf !== undefined ? it.nSecHalf : (it.nsSatu || 0);
+    var nSecTotal = it.nSecTotal !== undefined ? it.nSecTotal : (ct ? nSecHalf * 2 : nSecHalf);
+    var dPriVal = it.dPriVal !== undefined ? it.dPriVal : (typeof it.dPri === "number" ? fmt(it.dPri, 2) : "");
+    var dSecVal = it.dSecVal !== undefined ? it.dSecVal : (typeof it.dSec === "number" ? fmt(it.dSec, 2) : "");
+    return {
+      id: it.id,
+      waktu: it.waktu || it.tgl || "",
+      mode: mode,
+      ct: ct,
+      lebar: lebar,
+      tebal: tebal,
+      od: it.od !== undefined ? it.od : 8.5,
+      idCore: it.idCore !== undefined ? it.idCore : 4.5,
+      tinggi: it.tinggi !== undefined ? it.tinggi : 3.5,
+      vp: it.vp !== undefined ? it.vp : 220,
+      vs: it.vs !== undefined ? it.vs : 12,
+      freq: freq,
+      tesla: it.tesla !== undefined ? it.tesla : (mode === "donat" ? 1.2 : 1.0),
+      effPct: it.effPct !== undefined ? it.effPct : 85,
+      fill: it.fill !== undefined ? it.fill : 0.90,
+      rugiPct: it.rugiPct !== undefined ? it.rugiPct : (isLegacy ? 5 : 0),
+      dPriVal: dPriVal,
+      dSecVal: dSecVal,
+      va: va,
+      nPri: nPri,
+      nSecHalf: nSecHalf,
+      nSecTotal: nSecTotal
+    };
   }
 
   function renderRiwayat() {
     var list = loadHistory();
+    el("hist-count").textContent = list.length;
     var wrap = el("list-riwayat");
     if (!list.length) {
       wrap.innerHTML = '<div class="empty">Belum ada hitungan tersimpan.</div>';
@@ -1578,32 +1733,31 @@
     el("btn-clear-all").classList.remove("hidden");
     var html = "";
     for (var i = 0; i < list.length; i++) {
-      var it = list[i];
+      var it = normItem(list[i]);
       var title = it.mode === "ei"
-        ? "Inti EI " + fmt(it.lebar, 1) + " × " + fmt(it.tebal, 1) + " cm"
-        : "Donat " + fmt(it.od, 1) + "/" + fmt(it.idCore, 1) + "×" + fmt(it.tinggi, 1) + " cm";
+        ? "Inti EI " + fmt(parseNum(it.lebar, 0), 1) + " × " + fmt(parseNum(it.tebal, 0), 1) + " cm"
+        : "Donat " + fmt(parseNum(it.od, 0), 1) + "/" + fmt(parseNum(it.idCore, 0), 1) + "×" + fmt(parseNum(it.tinggi, 0), 1) + " cm";
       var secTxt = it.ct
-        ? "CT " + fmt(it.vs, 0) + "-0-" + fmt(it.vs, 0) + " V (" + it.nSecHalf + "-0-" + it.nSecHalf + ")"
-        : fmt(it.vs, 0) + " V (" + it.nSecTotal + " lilit)";
+        ? "CT " + fmt(parseNum(it.vs, 0), 0) + "-0-" + fmt(parseNum(it.vs, 0), 0) + " V (" + it.nSecHalf + "-0-" + it.nSecHalf + ")"
+        : fmt(parseNum(it.vs, 0), 0) + " V (" + it.nSecTotal + " lilit)";
       html +=
         '<div class="hist-item">' +
           '<div class="hist-top">' +
-            '<div class="hist-title">' + title + ' • ' + it.va + ' VA</div>' +
-            '<div class="hist-date">' + (it.waktu || "") + '</div>' +
+            '<div class="hist-title">' + escHtml(title) + ' • ' + it.va + ' VA</div>' +
+            '<div class="hist-date">' + escHtml(it.waktu) + '</div>' +
           '</div>' +
           '<div class="hist-desc">' +
-            'Primer: ' + fmt(it.vp, 0) + ' V (' + it.nPri + ' lilit) • Sekunder: ' + secTxt +
+            'Primer: ' + fmt(parseNum(it.vp, 0), 0) + ' V (' + it.nPri + ' lilit) • Sekunder: ' + escHtml(secTxt) +
           '</div>' +
           '<div class="hist-act">' +
-            '<button class="btn btn-sm primary" type="button" data-load="' + it.id + '">Muat</button>' +
-            '<button class="btn btn-sm danger" type="button" data-del="' + it.id + '">Hapus</button>' +
+            '<button class="btn btn-sm primary" type="button" data-idx="' + i + '" data-act="load">Muat</button>' +
+            '<button class="btn btn-sm danger" type="button" data-idx="' + i + '" data-act="del">Hapus</button>' +
           '</div>' +
         '</div>';
     }
     wrap.innerHTML = html;
   }
 
-  /* Event Tab */
   var tabBtns = document.querySelectorAll(".tab-btn");
   for (var t = 0; t < tabBtns.length; t++) {
     tabBtns[t].addEventListener("click", function () {
@@ -1611,69 +1765,110 @@
     });
   }
 
-  /* Event Toggle */
   el("btn-ei").addEventListener("click", function () { setMode("ei"); });
   el("btn-donat").addEventListener("click", function () { setMode("donat"); });
   el("btn-nonct").addEventListener("click", function () { setCT(false); });
   el("btn-ct").addEventListener("click", function () { setCT(true); });
 
-  /* Event Input Live */
   var inputIds = [
     "inp-lebar", "inp-tebal", "inp-od", "inp-id", "inp-tinggi",
     "inp-vp", "inp-vs", "inp-freq", "inp-tesla", "inp-eff", "inp-fill",
-    "inp-dpri", "inp-dsec"
+    "inp-rugi", "inp-dpri", "inp-dsec"
   ];
   for (var k = 0; k < inputIds.length; k++) {
     el(inputIds[k]).addEventListener("input", hitung);
   }
 
-  /* Tombol Aksi */
+  ["tap-v", "tap-i", "tap-ct"].forEach(function (id) {
+    el(id).addEventListener("input", hitungTap);
+    el(id).addEventListener("change", hitungTap);
+  });
+
+  el("cari-kawat").addEventListener("input", function () {
+    renderKawat(state.lastData);
+  });
+
   el("btn-go-skema").addEventListener("click", function () { setTab("skema"); });
   el("btn-save").addEventListener("click", addCurrentToHistory);
+  el("btn-reset").addEventListener("click", function () {
+    el("inp-lebar").value = "2.5";
+    el("inp-tebal").value = "3.0";
+    el("inp-od").value = "8.5";
+    el("inp-id").value = "4.5";
+    el("inp-tinggi").value = "3.5";
+    el("inp-vp").value = "220";
+    el("inp-vs").value = "12";
+    el("inp-freq").value = "50";
+    el("inp-tesla").value = "1.0";
+    el("inp-eff").value = "85";
+    el("inp-fill").value = "0.90";
+    el("inp-rugi").value = "0";
+    el("inp-dpri").value = "";
+    el("inp-dsec").value = "";
+    setMode("ei", true);
+    setCT(false, true);
+    hitung();
+    showToast("Diulang ke awal");
+  });
 
   el("btn-clear-all").addEventListener("click", function () {
-    saveHistory([]);
+    writeStorage(STORE_KEY, []);
     renderRiwayat();
-    showToast("Semua riwayat dihapus");
+    showToast("Riwayat dikosongkan");
   });
 
   el("list-riwayat").addEventListener("click", function (ev) {
-    var loadId = ev.target.getAttribute("data-load");
-    var delId = ev.target.getAttribute("data-del");
+    var act = ev.target.getAttribute("data-act");
+    var idx = parseInt(ev.target.getAttribute("data-idx"), 10);
+    if (!act || isNaN(idx)) return;
     var list = loadHistory();
-    if (loadId) {
-      for (var i = 0; i < list.length; i++) {
-        if (String(list[i].id) === loadId) {
-          var it = list[i];
-          el("inp-lebar").value = it.lebar;
-          el("inp-tebal").value = it.tebal;
-          el("inp-od").value = it.od;
-          el("inp-id").value = it.idCore;
-          el("inp-tinggi").value = it.tinggi;
-          el("inp-vp").value = it.vp;
-          el("inp-vs").value = it.vs;
-          el("inp-freq").value = it.freq;
-          el("inp-tesla").value = it.tesla;
-          el("inp-eff").value = it.effPct;
-          el("inp-fill").value = it.fill;
-          el("inp-dpri").value = it.dPriVal || "";
-          el("inp-dsec").value = it.dSecVal || "";
-          setMode(it.mode || "ei");
-          setCT(!!it.ct);
-          setTab("hitung");
-          showToast("Hitungan dimuat");
-          break;
-        }
-      }
-    } else if (delId) {
-      var next = [];
-      for (var j = 0; j < list.length; j++) {
-        if (String(list[j].id) !== delId) next.push(list[j]);
-      }
-      saveHistory(next);
+    if (act === "load" && list[idx]) {
+      var it = normItem(list[idx]);
+      el("inp-lebar").value = it.lebar;
+      el("inp-tebal").value = it.tebal;
+      el("inp-od").value = it.od;
+      el("inp-id").value = it.idCore;
+      el("inp-tinggi").value = it.tinggi;
+      el("inp-vp").value = it.vp;
+      el("inp-vs").value = it.vs;
+      el("inp-freq").value = it.freq;
+      el("inp-tesla").value = it.tesla;
+      el("inp-eff").value = it.effPct;
+      el("inp-fill").value = it.fill;
+      el("inp-rugi").value = it.rugiPct;
+      el("inp-dpri").value = it.dPriVal;
+      el("inp-dsec").value = it.dSecVal;
+      setMode(it.mode, true);
+      setCT(it.ct, true);
+      hitung();
+      setTab("hitung");
+      showToast("Hitungan dimuat");
+    } else if (act === "del") {
+      list.splice(idx, 1);
+      writeStorage(STORE_KEY, list);
       renderRiwayat();
     }
   });
+
+  var last = readStorage(LAST_KEY, null);
+  if (last) {
+    if (last.a !== undefined) el("inp-lebar").value = last.a;
+    if (last.b !== undefined) el("inp-tebal").value = last.b;
+    if (last.od !== undefined) el("inp-od").value = last.od;
+    if (last.idCore !== undefined) el("inp-id").value = last.idCore;
+    if (last.tinggi !== undefined) el("inp-tinggi").value = last.tinggi;
+    if (last.vp !== undefined) el("inp-vp").value = last.vp;
+    if (last.vs !== undefined) el("inp-vs").value = last.vs;
+    if (last.f !== undefined) el("inp-freq").value = last.f;
+    if (last.tesla !== undefined) el("inp-tesla").value = last.tesla;
+    if (last.effPct !== undefined) el("inp-eff").value = last.effPct;
+    if (last.fill !== undefined) el("inp-fill").value = last.fill;
+    if (last.rugiPct !== undefined) el("inp-rugi").value = last.rugiPct;
+    if (last.dPriVal !== undefined) el("inp-dpri").value = last.dPriVal;
+    if (last.dSecVal !== undefined) el("inp-dsec").value = last.dSecVal;
+    setMode(last.mode || "ei", true);
+    setCT(last.ct === "1" || last.ct === true, true);
+  }
 
   hitung();
   renderRiwayat();
