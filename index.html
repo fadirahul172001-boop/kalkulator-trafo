@@ -34,7 +34,7 @@
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
-    padding-bottom: 28px;
+    padding-bottom: 24px;
   }
 
   .app {
@@ -42,59 +42,17 @@
     margin: 0 auto;
   }
 
-  header {
+  .tabs {
     position: sticky;
     top: 0;
     z-index: 20;
     background: rgba(11, 17, 32, 0.96);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
-    padding: 12px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
-
-  .logo-box {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #f5b841, #d97706);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .brand h1 {
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: -0.2px;
-    white-space: nowrap;
-  }
-
-  .signature {
-    font-size: 11px;
-    font-style: italic;
-    font-weight: 600;
-    color: var(--gold);
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .tabs {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 6px;
-    padding: 10px 12px 6px;
+    padding: 10px 12px 9px;
   }
 
   .tab-btn {
@@ -116,7 +74,7 @@
   }
 
   .content {
-    padding: 8px 12px;
+    padding: 10px 12px 6px;
   }
 
   .tab-panel {
@@ -146,17 +104,6 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-  }
-
-  .pill-offline {
-    font-size: 10px;
-    color: var(--green);
-    background: var(--green-soft);
-    border: 1px solid rgba(52, 211, 153, 0.35);
-    padding: 2px 7px;
-    border-radius: 99px;
-    text-transform: none;
-    letter-spacing: 0;
   }
 
   .seg {
@@ -665,6 +612,15 @@
     padding: 20px 10px;
   }
 
+  .footer-sign {
+    text-align: center;
+    font-size: 10.5px;
+    font-style: italic;
+    color: var(--muted);
+    opacity: 0.7;
+    padding: 4px 12px 0;
+  }
+
   .toast {
     position: fixed;
     left: 50%;
@@ -695,20 +651,6 @@
 </head>
 <body>
 <div class="app">
-  <header>
-    <div class="brand">
-      <div class="logo-box">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b1120" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 4v16M9 4v16"/>
-          <path d="M13 6a3 3 0 0 1 0 6 3 3 0 0 1 0 6"/>
-          <path d="M19 6a3 3 0 0 0 0 6 3 3 0 0 0 0 6"/>
-        </svg>
-      </div>
-      <h1>Gulung Trafo Pro</h1>
-    </div>
-    <div class="signature">by FadiRahul Hamdi</div>
-  </header>
-
   <nav class="tabs">
     <button class="tab-btn active" type="button" data-tab="hitung">Hitung</button>
     <button class="tab-btn" type="button" data-tab="skema">Skema</button>
@@ -722,7 +664,6 @@
       <div class="card">
         <div class="card-title">
           <span>Ukuran Inti (Kern)</span>
-          <span class="pill-offline">Offline</span>
         </div>
         <div class="seg">
           <button class="seg-btn active" id="btn-ei" type="button">Inti EI (Kotak)</button>
@@ -1013,6 +954,8 @@
       </div>
     </section>
   </main>
+
+  <div class="footer-sign">by FadiRahul Hamdi</div>
 </div>
 
 <div id="toast" class="toast">Tersimpan ke Riwayat</div>
@@ -1491,12 +1434,14 @@
       priPath += " A 12 12 0 0 1 164 " + yNext;
     }
 
+    var vpTxt = fmt(d.vp, d.vp % 1 === 0 ? 0 : 1);
+    var vsSingleTxt = fmt(d.vs, d.vs % 1 === 0 ? 0 : 1);
     var secPath = "";
     var ctExtra = "";
     var secTopLbl = "0 V";
-    var secBotLbl = fmt(d.vs, d.vs % 1 === 0 ? 0 : 1) + " V";
+    var secBotLbl = vsSingleTxt + " V";
     var secTurnsTxt = d.nSecTotal + " lilit";
-    var secVoltTxt = fmt(d.vs, d.vs % 1 === 0 ? 0 : 1) + " V";
+    var secVoltTxt = vsSingleTxt + " V";
 
     if (d.ct) {
       secPath = "M 216 64";
@@ -1508,10 +1453,10 @@
         '<line x1="216" y1="124" x2="252" y2="124" stroke="#f5b841" stroke-width="2.2"/>' +
         '<circle cx="254" cy="124" r="3.6" fill="#0b1120" stroke="#f5b841" stroke-width="2"/>' +
         '<text x="235" y="116" fill="#f5b841" font-size="8.5" font-weight="800" text-anchor="middle">CT 0V</text>';
-      secTopLbl = fmt(d.vs, d.vs % 1 === 0 ? 0 : 1) + " V";
-      secBotLbl = fmt(d.vs, d.vs % 1 === 0 ? 0 : 1) + " V";
+      secTopLbl = vsSingleTxt + " V";
+      secBotLbl = vsSingleTxt + " V";
       secTurnsTxt = d.nSecHalf + "-0-" + d.nSecHalf;
-      secVoltTxt = fmt(d.vs, d.vs % 1 === 0 ? 0 : 1) + "-0-" + fmt(d.vs, d.vs % 1 === 0 ? 0 : 1) + " V";
+      secVoltTxt = vsSingleTxt + "-0-" + vsSingleTxt + " V";
     } else {
       secPath = "M 216 64";
       for (i = 0; i < 5; i++) {
@@ -1534,7 +1479,7 @@
       '<circle cx="126" cy="184" r="3.6" fill="#0b1120" stroke="#f5b841" stroke-width="2"/>' +
       '<circle cx="160" cy="70" r="2.6" fill="#f5b841"/>' +
       '<text x="126" y="54" fill="#94a3b8" font-size="8.5" font-weight="700" text-anchor="middle">0 V</text>' +
-      '<text x="126" y="201" fill="#94a3b8" font-size="8.5" font-weight="700" text-anchor="middle">' + fmt(d.vp, 0) + ' V</text>' +
+      '<text x="126" y="201" fill="#94a3b8" font-size="8.5" font-weight="700" text-anchor="middle">' + vpTxt + ' V</text>' +
       '<line x1="216" y1="64" x2="252" y2="64" stroke="#34d399" stroke-width="' + fmt(strokeSec, 2) + '" stroke-linecap="round"/>' +
       '<line x1="216" y1="184" x2="252" y2="184" stroke="#34d399" stroke-width="' + fmt(strokeSec, 2) + '" stroke-linecap="round"/>' +
       '<path d="' + secPath + '" fill="none" stroke="#34d399" stroke-width="' + fmt(strokeSec, 2) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
@@ -1545,7 +1490,7 @@
       '<text x="254" y="54" fill="#94a3b8" font-size="8.5" font-weight="700" text-anchor="middle">' + secTopLbl + '</text>' +
       '<text x="254" y="201" fill="#94a3b8" font-size="8.5" font-weight="700" text-anchor="middle">' + secBotLbl + '</text>' +
       '<text x="8" y="76" fill="#f5b841" font-size="11" font-weight="800">PRIMER</text>' +
-      '<text x="8" y="92" fill="#f1f5f9" font-size="10.5" font-weight="700">' + fmt(d.vp, 0) + ' V</text>' +
+      '<text x="8" y="92" fill="#f1f5f9" font-size="10.5" font-weight="700">' + vpTxt + ' V</text>' +
       '<text x="8" y="111" fill="#f5b841" font-size="12" font-weight="900">' + d.nPri + ' lilit</text>' +
       '<text x="8" y="128" fill="#cbd5e1" font-size="9.5" font-weight="700">Ø ' + fmt(d.dPri, 2) + ' mm</text>' +
       '<text x="8" y="145" fill="#fbbf24" font-size="9.2" font-weight="700">Masuk: ' + fmt(d.iPri, 2) + ' A</text>' +
@@ -1569,7 +1514,7 @@
       '<div class="s-box pri">' +
         '<div class="s-lbl">Primer</div>' +
         '<div class="s-val">' + d.nPri + ' lilit</div>' +
-        '<div class="s-sub">' + fmt(d.vp, 0) + ' V • Ø ' + fmt(d.dPri, 2) + ' mm<br>Arus masuk: ' + fmt(d.iPri, 2) + ' A</div>' +
+        '<div class="s-sub">' + vpTxt + ' V • Ø ' + fmt(d.dPri, 2) + ' mm<br>Arus masuk: ' + fmt(d.iPri, 2) + ' A</div>' +
       '</div>' +
       '<div class="s-box sec">' +
         '<div class="s-lbl">Sekunder</div>' +
