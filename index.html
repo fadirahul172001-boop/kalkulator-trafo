@@ -1,63 +1,895 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kalkulator Trafo Dimensi Fisik</title>
-    <style>
-        body { font-family: sans-serif; padding: 20px; max-width: 400px; margin: 0 auto; line-height: 1.5; }
-        label { display: block; margin-top: 12px; font-weight: bold; }
-        input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
-        button { margin-top: 20px; width: 100%; padding: 12px; background: #2ea043; color: white; border: none; border-radius: 5px; font-weight: bold; }
-        .result-panel { margin-top: 20px; padding: 15px; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 5px; }
-        .indicator { font-size: 1.1em; margin: 8px 0; }
-        .highlight { font-weight: bold; color: #0969da; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Trafo Pro</title>
+<style>
+  :root {
+    --bg: #12110e;
+    --card: #1d1b16;
+    --card-2: #26231c;
+    --line: #383328;
+    --accent: #e59a38;
+    --accent-2: #f5c16c;
+    --text: #f3efe6;
+    --muted: #a69e8e;
+    --danger: #d95d4c;
+    --ok: #5bb87c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+  }
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--bg);
+  }
+  .topbar {
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--accent-2);
+    letter-spacing: 0.3px;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px rgba(229,154,56,0.7);
+  }
+  .badge {
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    padding: 3px 8px;
+    border-radius: 99px;
+  }
+  .content {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .tab {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    padding: 10px 12px;
+    gap: 8px;
+    overflow-y: auto;
+  }
+  .tab.active { display: flex; }
+  .sec-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .grid-2x3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .field {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 7px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .field:focus-within { border-color: var(--accent); }
+  .field label {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .field input, .field select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 1px 0;
+  }
+  .field select option { background: var(--card-2); color: var(--text); }
+  .res-card {
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-height: 54px;
+  }
+  .res-card.hl {
+    border-color: rgba(229,154,56,0.55);
+    background: linear-gradient(145deg, #2b2316, #1d1b16);
+  }
+  .res-lbl { font-size: 11px; color: var(--muted); }
+  .res-val {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--accent-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .res-sub { font-size: 10px; color: var(--muted); }
+  .info-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-size: 12px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .info-strip b { color: var(--text); }
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+    margin-top: auto;
+  }
+  button {
+    font-family: inherit;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  button:active { opacity: 0.78; }
+  .btn-primary {
+    flex: 1;
+    background: linear-gradient(135deg, var(--accent), #c97b1e);
+    color: #16120b;
+  }
+  .btn-ghost {
+    background: var(--card-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    padding: 10px 16px;
+  }
+  .btn-danger {
+    background: rgba(217,93,76,0.16);
+    color: #f39a8e;
+    border: 1px solid rgba(217,93,76,0.4);
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+  .btn-mini {
+    background: rgba(229,154,56,0.16);
+    color: var(--accent-2);
+    border: 1px solid rgba(229,154,56,0.45);
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+  .card-box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 10px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+  .tap-out {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-2);
+    border: 1px solid rgba(229,154,56,0.4);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+  .tap-out b { color: var(--accent-2); }
+  .search-in {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    color: var(--text);
+    padding: 8px 10px;
+    font-size: 13px;
+    outline: none;
+    flex-shrink: 0;
+  }
+  .search-in:focus { border-color: var(--accent); }
+  .scroll-area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: var(--card-2);
+    color: var(--accent-2);
+    text-align: left;
+    padding: 8px 8px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 700;
+  }
+  tbody td {
+    padding: 7px 8px;
+    border-bottom: 1px solid rgba(56,51,40,0.6);
+    color: var(--text);
+  }
+  tbody tr.match { background: rgba(229,154,56,0.13); }
+  tbody tr:last-child td { border-bottom: none; }
+  .svg-wrap {
+    flex: 1;
+    min-height: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+  }
+  .svg-wrap svg { width: 100%; height: 100%; max-height: 360px; }
+  .hist-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .hist-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .hist-item {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .hist-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--accent-2);
+  }
+  .hist-meta { font-size: 11px; color: var(--muted); }
+  .hist-detail { font-size: 12px; color: var(--text); }
+  .hist-actions { display: flex; gap: 6px; margin-top: 2px; }
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 36px 16px;
+    font-size: 13px;
+  }
+  .nav {
+    height: 58px;
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--card);
+    border-top: 1px solid var(--line);
+  }
+  .nav button {
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+  }
+  .nav button.active { color: var(--accent-2); background: rgba(229,154,56,0.08); }
+  .nav svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 68px;
+    transform: translateX(-50%);
+    background: var(--ok);
+    color: #0e1a12;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 7px 14px;
+    border-radius: 99px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 99;
+  }
+  .toast.show { opacity: 1; }
+</style>
 </head>
 <body>
-    <h2>Kalkulator Trafo</h2>
-    
-    <label>Tinggi (cm):</label>
-    <input type="number" id="tinggi" step="any" placeholder="Contoh: 5">
-    
-    <label>Lebar (cm):</label>
-    <input type="number" id="lebar" step="any" placeholder="Contoh: 4">
-    
-    <label>Panjang (cm):</label>
-    <input type="number" id="panjang" step="any" placeholder="Contoh: 4">
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span>Trafo Pro</div>
+    <span class="badge">Siap Tanpa Internet</span>
+  </header>
 
-    <label>Target Voltase (Volt):</label>
-    <input type="number" id="volt" step="any" placeholder="Contoh: 220">
+  <main class="content">
+    <section id="tab-hitung" class="tab active">
+      <div class="sec-title">Data Masukan</div>
+      <div class="grid-2x3">
+        <div class="field">
+          <label for="in-vp">Tegangan Primer (V)</label>
+          <input id="in-vp" type="number" inputmode="decimal" step="any" value="220">
+        </div>
+        <div class="field">
+          <label for="in-vs">Tegangan Sekunder (V)</label>
+          <input id="in-vs" type="number" inputmode="decimal" step="any" value="12">
+        </div>
+        <div class="field">
+          <label for="in-a">Lebar Lidah (cm)</label>
+          <input id="in-a" type="number" inputmode="decimal" step="any" value="2.5">
+        </div>
+        <div class="field">
+          <label for="in-b">Tebal Tumpukan (cm)</label>
+          <input id="in-b" type="number" inputmode="decimal" step="any" value="3.0">
+        </div>
+        <div class="field">
+          <label for="in-f">Frekuensi (Hz)</label>
+          <input id="in-f" type="number" inputmode="decimal" step="any" value="50">
+        </div>
+        <div class="field">
+          <label for="in-ct">Model Sekunder</label>
+          <select id="in-ct">
+            <option value="0">Non-CT</option>
+            <option value="1">CT (Titik Tengah)</option>
+          </select>
+        </div>
+      </div>
 
-    <button onclick="hitungTrafo()">Hitung Lilitan</button>
+      <div class="sec-title">Hasil Hitungan</div>
+      <div class="grid-2x3">
+        <div class="res-card hl">
+          <span class="res-lbl">Daya Aman</span>
+          <span class="res-val" id="out-daya">-</span>
+          <span class="res-sub">Perkiraan kern EI</span>
+        </div>
+        <div class="res-card hl">
+          <span class="res-lbl">Lilit per Volt</span>
+          <span class="res-val" id="out-npv">-</span>
+          <span class="res-sub">Inti besi standar</span>
+        </div>
+        <div class="res-card">
+          <span class="res-lbl">Lilit Primer</span>
+          <span class="res-val" id="out-np">-</span>
+          <span class="res-sub" id="out-ip-sub">Arus - A</span>
+        </div>
+        <div class="res-card">
+          <span class="res-lbl">Lilit Sekunder</span>
+          <span class="res-val" id="out-ns">-</span>
+          <span class="res-sub" id="out-is-sub">Arus - A</span>
+        </div>
+        <div class="res-card">
+          <span class="res-lbl">Kawat Primer</span>
+          <span class="res-val" id="out-dp">-</span>
+          <span class="res-sub">Email tembaga</span>
+        </div>
+        <div class="res-card">
+          <span class="res-lbl">Kawat Sekunder</span>
+          <span class="res-val" id="out-ds">-</span>
+          <span class="res-sub">Email tembaga</span>
+        </div>
+      </div>
 
-    <div class="result-panel" id="hasil" style="display: none;">
-        <div class="indicator">Lilitan per Volt: <span id="lilitanPerVolt" class="highlight">0</span></div>
-        <div class="indicator">Total Lilitan untuk <span id="targetVolt">0</span>V: <span id="totalLilitan" class="highlight" style="color: #2ea043;">0</span></div>
-    </div>
+      <div class="info-strip">
+        <span>Luas Inti: <b id="out-luas">-</b></span>
+        <span>Rugi Beban: <b>+5%</b></span>
+      </div>
 
-    <script>
-        function hitungTrafo() {
-            const tinggi = parseFloat(document.getElementById('tinggi').value);
-            const lebar = parseFloat(document.getElementById('lebar').value);
-            const panjang = parseFloat(document.getElementById('panjang').value);
-            const volt = parseFloat(document.getElementById('volt').value);
+      <div class="btn-row">
+        <button class="btn-primary" id="btn-simpan">Simpan ke Riwayat</button>
+        <button class="btn-ghost" id="btn-reset">Ulang</button>
+      </div>
+    </section>
 
-            if (tinggi && lebar && panjang && volt) {
-                const luas = tinggi * lebar;
-                const lilitanPerVolt = 45 / luas;
-                const totalLilitan = Math.round(lilitanPerVolt * volt);
+    <section id="tab-kawat" class="tab">
+      <div class="sec-title">Hitung Tap Ekstra</div>
+      <div class="card-box">
+        <div class="row-3">
+          <div class="field">
+            <label for="tap-v">Voltase (V)</label>
+            <input id="tap-v" type="number" inputmode="decimal" step="any" value="15">
+          </div>
+          <div class="field">
+            <label for="tap-i">Arus (A)</label>
+            <input id="tap-i" type="number" inputmode="decimal" step="any" value="1.0">
+          </div>
+          <div class="field">
+            <label for="tap-ct">Model</label>
+            <select id="tap-ct">
+              <option value="0">Non-CT</option>
+              <option value="1">CT</option>
+            </select>
+          </div>
+        </div>
+        <div class="tap-out">
+          <span>Hasil: <b id="tap-lilit">-</b></span>
+          <span>Kawat: <b id="tap-kawat">-</b></span>
+        </div>
+      </div>
 
-                document.getElementById('lilitanPerVolt').innerText = lilitanPerVolt.toFixed(2);
-                document.getElementById('targetVolt').innerText = volt;
-                document.getElementById('totalLilitan').innerText = totalLilitan.toLocaleString();
+      <div class="sec-title">Daftar Kawat Email</div>
+      <input id="cari-kawat" class="search-in" type="text" placeholder="Saring ukuran mm atau arus (contoh: 0.50)">
+      <div class="scroll-area">
+        <table>
+          <thead>
+            <tr>
+              <th>Ukuran (mm)</th>
+              <th>Luas (mm²)</th>
+              <th>Arus Aman</th>
+              <th>Ω / meter</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-kawat"></tbody>
+        </table>
+      </div>
+    </section>
 
-                document.getElementById('hasil').style.display = 'block';
-            } else {
-                alert('Mohon isi semua kolom dengan angka yang benar.');
-            }
-        }
-    </script>
+    <section id="tab-skema" class="tab">
+      <div class="sec-title">Skema Inti &amp; Gulungan</div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 340 275" xmlns="http://www.w3.org/2000/svg">
+          <text x="72" y="20" text-anchor="middle" fill="#a69e8e" font-size="11" font-weight="700">PENAMPANG INTI EI</text>
+          <rect x="22" y="42" width="100" height="86" rx="4" fill="#26231c" stroke="#6d6452" stroke-width="2"/>
+          <rect x="38" y="58" width="24" height="54" fill="#12110e" stroke="#4d4638" stroke-width="1.5"/>
+          <rect x="82" y="58" width="24" height="54" fill="#12110e" stroke="#4d4638" stroke-width="1.5"/>
+          <rect x="62" y="58" width="20" height="54" fill="rgba(229,154,56,0.28)" stroke="#e59a38" stroke-width="1.5"/>
+          <line x1="62" y1="142" x2="82" y2="142" stroke="#f5c16c" stroke-width="1.5"/>
+          <text id="svg-a" x="72" y="158" text-anchor="middle" fill="#f5c16c" font-size="11" font-weight="700">Lidah: 2.5 cm</text>
+
+          <rect x="34" y="182" width="76" height="44" rx="3" fill="rgba(229,154,56,0.18)" stroke="#e59a38" stroke-width="1.8"/>
+          <text x="72" y="201" text-anchor="middle" fill="#f3efe6" font-size="10">Tumpukan Inti</text>
+          <text id="svg-b" x="72" y="216" text-anchor="middle" fill="#f5c16c" font-size="11" font-weight="700">Tebal: 3.0 cm</text>
+          <text id="svg-luas" x="72" y="250" text-anchor="middle" fill="#a69e8e" font-size="11">Luas: 6.75 cm²</text>
+
+          <line x1="146" y1="14" x2="146" y2="262" stroke="#383328" stroke-dasharray="4 4"/>
+
+          <text x="242" y="20" text-anchor="middle" fill="#a69e8e" font-size="11" font-weight="700">DIAGRAM GULUNGAN</text>
+          <line x1="164" y1="70" x2="198" y2="70" stroke="#f5c16c" stroke-width="2"/>
+          <line x1="164" y1="200" x2="198" y2="200" stroke="#f5c16c" stroke-width="2"/>
+          <path d="M198 70 C216 70,216 96,198 96 C216 96,216 122,198 122 C216 122,216 148,198 148 C216 148,216 174,198 174 C216 174,216 200,198 200" fill="none" stroke="#e59a38" stroke-width="2.5"/>
+          <text x="176" y="60" text-anchor="middle" fill="#f5c16c" font-size="10" font-weight="700" id="svg-vp">220V</text>
+          <text x="178" y="130" text-anchor="middle" fill="#f3efe6" font-size="10" font-weight="700" id="svg-np">1469 L</text>
+          <text x="178" y="144" text-anchor="middle" fill="#a69e8e" font-size="9" id="svg-dp">0.35 mm</text>
+
+          <line x1="236" y1="62" x2="236" y2="210" stroke="#8d8370" stroke-width="3"/>
+          <line x1="244" y1="62" x2="244" y2="210" stroke="#8d8370" stroke-width="3"/>
+
+          <path d="M282 70 C264 70,264 96,282 96 C264 96,264 122,282 122 C264 122,264 148,282 148 C264 148,264 174,282 174 C264 174,264 200,282 200" fill="none" stroke="#5bb87c" stroke-width="2.5"/>
+          <line x1="282" y1="70" x2="318" y2="70" stroke="#5bb87c" stroke-width="2"/>
+          <line id="svg-ct-line" x1="282" y1="135" x2="318" y2="135" stroke="#5bb87c" stroke-width="2" stroke-dasharray="3 2" visibility="hidden"/>
+          <line x1="282" y1="200" x2="318" y2="200" stroke="#5bb87c" stroke-width="2"/>
+
+          <text id="svg-vs-top" x="308" y="60" text-anchor="middle" fill="#8be0a9" font-size="10" font-weight="700">12V</text>
+          <text id="svg-ct-txt" x="312" y="128" text-anchor="middle" fill="#f5c16c" font-size="10" font-weight="700" visibility="hidden">CT</text>
+          <text id="svg-vs-bot" x="308" y="216" text-anchor="middle" fill="#8be0a9" font-size="10" font-weight="700">0V</text>
+
+          <text x="304" y="156" text-anchor="middle" fill="#f3efe6" font-size="10" font-weight="700" id="svg-ns">85 L</text>
+          <text x="304" y="170" text-anchor="middle" fill="#a69e8e" font-size="9" id="svg-ds">1.30 mm</text>
+
+          <text id="svg-footer" x="242" y="250" text-anchor="middle" fill="#a69e8e" font-size="11">46 VA • 6.67 Lilit/V</text>
+        </svg>
+      </div>
+      <div class="info-strip">
+        <span>Tipe: <b id="skema-mode">Non-CT</b></span>
+        <span>Frekuensi: <b id="skema-f">50 Hz</b></span>
+      </div>
+    </section>
+
+    <section id="tab-riwayat" class="tab">
+      <div class="hist-head">
+        <span class="sec-title" id="hist-count">0 Data Tersimpan</span>
+        <button class="btn-danger" id="btn-hapus-semua">Hapus Semua</button>
+      </div>
+      <div class="hist-list" id="hist-list"></div>
+    </section>
+  </main>
+
+  <nav class="nav">
+    <button class="active" data-tab="hitung">
+      <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>
+      <span>Hitung</span>
+    </button>
+    <button data-tab="kawat">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="4" x2="12" y2="9"/></svg>
+      <span>Kawat</span>
+    </button>
+    <button data-tab="skema">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="7" height="14" rx="1"/><rect x="14" y="5" width="7" height="14" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+      <span>Skema</span>
+    </button>
+    <button data-tab="riwayat">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+      <span>Riwayat</span>
+    </button>
+  </nav>
+</div>
+
+<div class="toast" id="toast">Tersimpan</div>
+
+<script>
+  const KAWAT_STD = [
+    0.08, 0.10, 0.12, 0.15, 0.18, 0.20, 0.22, 0.25, 0.30, 0.35,
+    0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85,
+    0.90, 1.00, 1.10, 1.20, 1.30, 1.40, 1.50, 1.60, 1.80, 2.00
+  ];
+  const KUNCI_RIWAYAT = "trafo_pro_riwayat_v1";
+  const KUNCI_AKHIR = "trafo_pro_akhir_v1";
+  let hasilAktif = null;
+
+  const $ = id => document.getElementById(id);
+
+  function pilihKawat(arus) {
+    if (!isFinite(arus) || arus <= 0) return "-";
+    const dPerlu = Math.sqrt((4 * arus) / (Math.PI * 3.0));
+    for (let i = 0; i < KAWAT_STD.length; i++) {
+      if (KAWAT_STD[i] >= dPerlu) return KAWAT_STD[i];
+    }
+    return Math.ceil(dPerlu * 10) / 10;
+  }
+
+  function formatKawat(d) {
+    return typeof d === "number" ? d.toFixed(2) + " mm" : "-";
+  }
+
+  function tampilPesan(teks) {
+    const t = $("toast");
+    t.textContent = teks;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove("show"), 1600);
+  }
+
+  function bacaSimpanan(kunci, bawaan) {
+    try {
+      const mentah = localStorage.getItem(kunci);
+      return mentah ? JSON.parse(mentah) : bawaan;
+    } catch (e) {
+      return bawaan;
+    }
+  }
+
+  function tulisSimpanan(kunci, data) {
+    try { localStorage.setItem(kunci, JSON.stringify(data)); } catch (e) {}
+  }
+
+  function hitungUtama() {
+    const vp = parseFloat($("in-vp").value);
+    const vs = parseFloat($("in-vs").value);
+    const a = parseFloat($("in-a").value);
+    const b = parseFloat($("in-b").value);
+    const f = parseFloat($("in-f").value);
+    const ct = $("in-ct").value === "1";
+
+    if (!(vp > 0 && vs > 0 && a > 0 && b > 0 && f > 0)) {
+      hasilAktif = null;
+      ["out-daya","out-npv","out-np","out-ns","out-dp","out-ds","out-luas"].forEach(id => $(id).textContent = "-");
+      $("out-ip-sub").textContent = "Arus - A";
+      $("out-is-sub").textContent = "Arus - A";
+      hitungTap();
+      renderTabelKawat();
+      return;
+    }
+
+    const luas = a * b * 0.9;
+    const daya = luas * luas;
+    const npv = 100000000 / (4.44 * f * 10000 * luas);
+    const np = Math.ceil(vp * npv);
+    const nsSatu = Math.ceil(vs * npv * 1.05);
+    const vTotalSec = ct ? vs * 2 : vs;
+    const iPri = daya / (vp * 0.85);
+    const iSec = daya / vTotalSec;
+    const dPri = pilihKawat(iPri);
+    const dSec = pilihKawat(iSec);
+
+    hasilAktif = {
+      vp, vs, a, b, f, ct,
+      luas, daya, npv, np, nsSatu, iPri, iSec, dPri, dSec
+    };
+
+    $("out-daya").textContent = Math.round(daya) + " VA";
+    $("out-npv").textContent = npv.toFixed(2);
+    $("out-np").textContent = np + " Lilit";
+    $("out-ns").textContent = ct ? (nsSatu + " + " + nsSatu) : (nsSatu + " Lilit");
+    $("out-dp").textContent = formatKawat(dPri);
+    $("out-ds").textContent = formatKawat(dSec);
+    $("out-ip-sub").textContent = "Arus " + iPri.toFixed(2) + " A";
+    $("out-is-sub").textContent = "Arus " + iSec.toFixed(2) + " A";
+    $("out-luas").textContent = luas.toFixed(2) + " cm²";
+
+    $("svg-a").textContent = "Lidah: " + a + " cm";
+    $("svg-b").textContent = "Tebal: " + b + " cm";
+    $("svg-luas").textContent = "Luas: " + luas.toFixed(2) + " cm²";
+    $("svg-vp").textContent = vp + "V";
+    $("svg-np").textContent = np + " L";
+    $("svg-dp").textContent = formatKawat(dPri);
+    $("svg-ds").textContent = formatKawat(dSec);
+    $("svg-footer").textContent = Math.round(daya) + " VA • " + npv.toFixed(2) + " Lilit/V";
+    $("skema-mode").textContent = ct ? "CT (3 Pin)" : "Non-CT (2 Pin)";
+    $("skema-f").textContent = f + " Hz";
+
+    if (ct) {
+      $("svg-ct-line").setAttribute("visibility", "visible");
+      $("svg-ct-txt").setAttribute("visibility", "visible");
+      $("svg-vs-top").textContent = vs + "V";
+      $("svg-vs-bot").textContent = vs + "V";
+      $("svg-ns").textContent = nsSatu + "+" + nsSatu + " L";
+    } else {
+      $("svg-ct-line").setAttribute("visibility", "hidden");
+      $("svg-ct-txt").setAttribute("visibility", "hidden");
+      $("svg-vs-top").textContent = vs + "V";
+      $("svg-vs-bot").textContent = "0V";
+      $("svg-ns").textContent = nsSatu + " L";
+    }
+
+    tulisSimpanan(KUNCI_AKHIR, { vp, vs, a, b, f, ct: ct ? "1" : "0" });
+    hitungTap();
+    renderTabelKawat();
+  }
+
+  function hitungTap() {
+    const v = parseFloat($("tap-v").value);
+    const i = parseFloat($("tap-i").value);
+    const ct = $("tap-ct").value === "1";
+    if (!hasilAktif || !(v > 0 && i > 0)) {
+      $("tap-lilit").textContent = "-";
+      $("tap-kawat").textContent = "-";
+      return;
+    }
+    const lilit = Math.ceil(v * hasilAktif.npv * 1.05);
+    const d = pilihKawat(i);
+    $("tap-lilit").textContent = ct ? (lilit + " + " + lilit + " L") : (lilit + " Lilit");
+    $("tap-kawat").textContent = formatKawat(d);
+  }
+
+  function renderTabelKawat() {
+    const q = $("cari-kawat").value.trim().toLowerCase();
+    const tbody = $("tabel-kawat");
+    tbody.innerHTML = "";
+    const dp = hasilAktif ? hasilAktif.dPri : null;
+    const ds = hasilAktif ? hasilAktif.dSec : null;
+
+    KAWAT_STD.forEach(d => {
+      const luas = Math.PI * (d / 2) * (d / 2);
+      const arus = luas * 3.0;
+      const ohm = 0.01724 / luas;
+      const dStr = d.toFixed(2);
+      const arusStr = arus.toFixed(2);
+      if (q && !dStr.includes(q) && !arusStr.includes(q)) return;
+
+      const tr = document.createElement("tr");
+      if (d === dp || d === ds) tr.className = "match";
+      const teks = [dStr + " mm", luas.toFixed(3), arusStr + " A", ohm.toFixed(3)];
+      teks.forEach(val => {
+        const td = document.createElement("td");
+        td.textContent = val;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderRiwayat() {
+    const daftar = bacaSimpanan(KUNCI_RIWAYAT, []);
+    $("hist-count").textContent = daftar.length + " Data Tersimpan";
+    const box = $("hist-list");
+    box.innerHTML = "";
+
+    if (daftar.length === 0) {
+      const em = document.createElement("div");
+      em.className = "empty";
+      em.textContent = "Belum ada riwayat hitungan. Ketuk Simpan di tab Hitung.";
+      box.appendChild(em);
+      return;
+    }
+
+    daftar.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "hist-item";
+
+      const top = document.createElement("div");
+      top.className = "hist-top";
+      const judul = document.createElement("span");
+      judul.textContent = item.vp + "V ke " + item.vs + "V " + (item.ct ? "CT" : "Non-CT");
+      const va = document.createElement("span");
+      va.textContent = Math.round(item.daya) + " VA";
+      top.appendChild(judul);
+      top.appendChild(va);
+
+      const meta = document.createElement("div");
+      meta.className = "hist-meta";
+      meta.textContent = "Inti " + item.a + " × " + item.b + " cm • " + item.f + " Hz • " + item.tgl;
+
+      const det = document.createElement("div");
+      det.className = "hist-detail";
+      const sTeks = item.ct ? (item.nsSatu + "+" + item.nsSatu) : item.nsSatu;
+      det.textContent = "Primer: " + item.np + " L (" + formatKawat(item.dPri) + ") | Sekunder: " + sTeks + " L (" + formatKawat(item.dSec) + ")";
+
+      const act = document.createElement("div");
+      act.className = "hist-actions";
+
+      const bPakai = document.createElement("button");
+      bPakai.className = "btn-mini";
+      bPakai.textContent = "Pakai";
+      bPakai.onclick = () => {
+        $("in-vp").value = item.vp;
+        $("in-vs").value = item.vs;
+        $("in-a").value = item.a;
+        $("in-b").value = item.b;
+        $("in-f").value = item.f;
+        $("in-ct").value = item.ct ? "1" : "0";
+        hitungUtama();
+        bukaTab("hitung");
+        tampilPesan("Data dimuat");
+      };
+
+      const bHapus = document.createElement("button");
+      bHapus.className = "btn-danger";
+      bHapus.textContent = "Hapus";
+      bHapus.onclick = () => {
+        const baru = bacaSimpanan(KUNCI_RIWAYAT, []);
+        baru.splice(idx, 1);
+        tulisSimpanan(KUNCI_RIWAYAT, baru);
+        renderRiwayat();
+      };
+
+      act.appendChild(bPakai);
+      act.appendChild(bHapus);
+      card.appendChild(top);
+      card.appendChild(meta);
+      card.appendChild(det);
+      card.appendChild(act);
+      box.appendChild(card);
+    });
+  }
+
+  function bukaTab(nama) {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+    $("tab-" + nama).classList.add("active");
+    document.querySelector('.nav button[data-tab="' + nama + '"]').classList.add("active");
+    if (nama === "riwayat") renderRiwayat();
+  }
+
+  document.querySelectorAll(".nav button").forEach(btn => {
+    btn.addEventListener("click", () => bukaTab(btn.dataset.tab));
+  });
+
+  ["in-vp","in-vs","in-a","in-b","in-f","in-ct"].forEach(id => {
+    $(id).addEventListener("input", hitungUtama);
+    $(id).addEventListener("change", hitungUtama);
+  });
+
+  ["tap-v","tap-i","tap-ct"].forEach(id => {
+    $(id).addEventListener("input", hitungTap);
+    $(id).addEventListener("change", hitungTap);
+  });
+
+  $("cari-kawat").addEventListener("input", renderTabelKawat);
+
+  $("btn-simpan").addEventListener("click", () => {
+    if (!hasilAktif) return tampilPesan("Lengkapi angka dulu");
+    const daftar = bacaSimpanan(KUNCI_RIWAYAT, []);
+    const kini = new Date();
+    const tgl = kini.toLocaleDateString("id-ID") + " " + kini.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    daftar.unshift({
+      vp: hasilAktif.vp,
+      vs: hasilAktif.vs,
+      a: hasilAktif.a,
+      b: hasilAktif.b,
+      f: hasilAktif.f,
+      ct: hasilAktif.ct,
+      daya: hasilAktif.daya,
+      np: hasilAktif.np,
+      nsSatu: hasilAktif.nsSatu,
+      dPri: hasilAktif.dPri,
+      dSec: hasilAktif.dSec,
+      tgl
+    });
+    if (daftar.length > 30) daftar.pop();
+    tulisSimpanan(KUNCI_RIWAYAT, daftar);
+    tampilPesan("Tersimpan ke Riwayat");
+  });
+
+  $("btn-reset").addEventListener("click", () => {
+    $("in-vp").value = 220;
+    $("in-vs").value = 12;
+    $("in-a").value = 2.5;
+    $("in-b").value = 3.0;
+    $("in-f").value = 50;
+    $("in-ct").value = "0";
+    hitungUtama();
+    tampilPesan("Diulang ke awal");
+  });
+
+  $("btn-hapus-semua").addEventListener("click", () => {
+    tulisSimpanan(KUNCI_RIWAYAT, []);
+    renderRiwayat();
+    tampilPesan("Riwayat dikosongkan");
+  });
+
+  const akhir = bacaSimpanan(KUNCI_AKHIR, null);
+  if (akhir) {
+    $("in-vp").value = akhir.vp;
+    $("in-vs").value = akhir.vs;
+    $("in-a").value = akhir.a;
+    $("in-b").value = akhir.b;
+    $("in-f").value = akhir.f;
+    $("in-ct").value = akhir.ct;
+  }
+  hitungUtama();
+  renderRiwayat();
+</script>
 </body>
 </html>
-
